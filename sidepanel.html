@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OG Preview Lab</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero__badge">OG Preview Lab</div>
+        <h1>Open Graph preview</h1>
+        <p>Paste a URL to check how social cards render and which tags are missing.</p>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Preview source">
+        <button
+          class="tab is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-current"
+          id="tab-current"
+          data-tab="current"
+        >
+          This Page
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-custom"
+          id="tab-custom"
+          data-tab="custom"
+        >
+          Another Site
+        </button>
+      </div>
+
+      <section
+        class="panel panel--tab panel--empty"
+        id="panel-current"
+        role="tabpanel"
+        aria-labelledby="tab-current"
+        data-panel="current"
+      ></section>
+
+      <section
+        class="panel panel--tab"
+        id="panel-custom"
+        role="tabpanel"
+        aria-labelledby="tab-custom"
+        data-panel="custom"
+        hidden
+      >
+        <form id="og-form" autocomplete="off">
+          <label class="field">
+            <span>URL to inspect</span>
+            <input
+              id="url-input"
+              type="url"
+              placeholder="https://example.com"
+              inputmode="url"
+              required
+            >
+          </label>
+          <div class="actions">
+            <button class="button primary" type="submit" id="run-check">Preview</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <section class="preview" id="preview" hidden>
+        <div class="preview-card">
+          <div class="preview-media" id="preview-media"></div>
+          <div class="preview-body">
+            <div class="preview-site" id="preview-site"></div>
+            <h2 id="preview-title"></h2>
+            <p id="preview-description"></p>
+            <div class="preview-meta" id="preview-meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="details" id="details" hidden>
+        <div class="details-header">
+          <h3>Detected tags</h3>
+          <div class="actions">
+            <button class="button ghost" type="button" id="copy-json">Copy JSON</button>
+            <a class="button link" id="open-link" target="_blank" rel="noreferrer">Open page</a>
+          </div>
+        </div>
+        <div class="tag-list" id="tag-list"></div>
+      </section>
+    </div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
